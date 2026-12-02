@@ -1,0 +1,52 @@
+{
+  "_comment": "券柜入口样例：合份代售模式。vouchers 由名册席当前 ACTIVE 余份凭条粘贴；有理数用 p/q 字符串。",
+  "vouchers": [
+    {
+      "voucher_id": "V-F-JIA",
+      "kind": "FRACTION",
+      "customer_id": "JIA",
+      "customer_name": "甲",
+      "account_id": null,
+      "quantity": "1/3",
+      "origins": [
+        {"batch_id": "BATCH-ALPHA", "old_shares": "2", "new_equivalent": "2/3"},
+        {"batch_id": "BATCH-BING", "old_shares": "2", "new_equivalent": "2/3"}
+      ],
+      "source_accounts": ["acct-jia-1", "acct-jia-2"],
+      "basis_id": "BASIS-0001",
+      "version": 0,
+      "status": "ACTIVE",
+      "supersedes": [],
+      "corrected_by": null
+    },
+    {
+      "voucher_id": "V-F-YI",
+      "kind": "FRACTION",
+      "customer_id": "YI",
+      "customer_name": "乙",
+      "account_id": null,
+      "quantity": "2/3",
+      "origins": [
+        {"batch_id": "BATCH-ALPHA", "old_shares": "2", "new_equivalent": "2/3"}
+      ],
+      "source_accounts": ["acct-yi-1"],
+      "basis_id": "BASIS-0001",
+      "version": 0,
+      "status": "ACTIVE",
+      "supersedes": [],
+      "corrected_by": null
+    }
+  ],
+  "mandates": [
+    {"mandate_id": "m-sell-jia", "customer_id": "JIA", "kind": "SELL", "session": "session-1", "accepted_seq": 1},
+    {"mandate_id": "m-sell-yi", "customer_id": "YI", "kind": "SELL", "session": "session-1", "accepted_seq": 2}
+  ],
+  "tickets": [
+    {"ticket_id": "tk-session-1-1", "session": "session-1", "quantity": "1", "price": "12", "seq": 1, "status": "COMPLETED"}
+  ],
+  "cash_available": "0",
+  "borrow_grid_limit": "100",
+  "mode": "consignment",
+  "session": "session-1",
+  "withdrawals": []
+}

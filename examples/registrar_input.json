@@ -1,0 +1,33 @@
+{
+  "action": "compute",
+  "old_per_new": "3",
+  "effective_time": "2026-12-02T09:00:00",
+  "note": "首发登记：三旧股合一新，含一笔已确认在途交割",
+  "batches": [
+    {"batch_id": "BATCH-ALPHA", "description": "首发出清批次"},
+    {"batch_id": "BATCH-BING", "description": "在途交割出清批次"}
+  ],
+  "accounts": [
+    {"account_id": "acct-jia-1", "customer_id": "JIA", "customer_name": "甲", "merge_group": "M1"},
+    {"account_id": "acct-jia-2", "customer_id": "JIA", "customer_name": "甲", "merge_group": "M1"},
+    {"account_id": "acct-yi-1", "customer_id": "YI", "customer_name": "乙", "merge_group": "M1"},
+    {"account_id": "acct-bing-1", "customer_id": "BING", "customer_name": "丙", "merge_group": "M1"}
+  ],
+  "positions": [
+    {"account_id": "acct-jia-1", "batch_id": "BATCH-ALPHA", "old_shares": "2"},
+    {"account_id": "acct-jia-2", "batch_id": "BATCH-ALPHA", "old_shares": "0"},
+    {"account_id": "acct-yi-1", "batch_id": "BATCH-ALPHA", "old_shares": "2"},
+    {"account_id": "acct-bing-1", "batch_id": "BATCH-BING", "old_shares": "2"}
+  ],
+  "deliveries": [
+    {
+      "delivery_id": "dlv-1",
+      "batch_id": "BATCH-BING",
+      "from_account": "acct-bing-1",
+      "to_account": "acct-jia-2",
+      "shares": "2",
+      "confirmed": true
+    }
+  ],
+  "query_customer": "JIA"
+}
